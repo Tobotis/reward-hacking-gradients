@@ -1,0 +1,82 @@
+[project]
+name = "errverif"
+version = "0.1.0"
+description = "Predicting RLVR reward-hacking collapse under noisy verifiers (LLM judges) from the frozen-kernel Gram."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"   # the cluster container's Python
+dependencies = [
+    "datasets>=4.8.5,<5",
+    "wandb>=0.19.0",
+    "tqdm>=4.66.0",
+    "huggingface-hub>=0.36.0",
+    # the MATH oracle at the cluster's versions: other versions grade some answers differently
+    "math-verify==0.9.0",
+    "latex2sympy2_extended==1.11.0",
+    "antlr4-python3-runtime==4.9.3",
+    "openai>=1.0",
+    "torch>=2.8",                    # the CPU build, see tool.uv.sources
+    "transformers>=4.57.6",
+]
+
+[dependency-groups]
+dev = [
+    "scipy>=1.17.0",
+    "seaborn>=0.13.2",
+    "matplotlib>=3.9.0",
+]
+
+[tool.uv]
+package = true
+# packages shared with the cluster venv, at the cluster's versions
+constraint-dependencies = [
+    "aiohappyeyeballs==2.6.1",
+    "aiohttp==3.13.3",
+    "annotated-types==0.7.0",
+    "anyio==4.12.1",
+    "attrs==25.4.0",
+    "certifi==2026.1.4",
+    "charset-normalizer==3.4.4",
+    "click==8.3.1",
+    "filelock==3.20.3",
+    "fsspec==2026.1.0",
+    "hf-xet==1.2.0",
+    "huggingface-hub==0.36.0",
+    "idna==3.11",
+    "jiter==0.12.0",
+    "multidict==6.7.0",
+    "numpy==2.1.0",
+    "openai==2.15.0",
+    "packaging==25.0",
+    "pillow==12.1.0",
+    "platformdirs==4.5.1",
+    "propcache==0.4.1",
+    "protobuf==6.33.4",
+    "pydantic==2.12.5",
+    "pydantic-core==2.41.5",
+    "pygments==2.19.2",
+    "requests==2.32.5",
+    "scipy==1.17.0",
+    "sentry-sdk==2.50.0",
+    "six==1.16.0",
+    "tqdm==4.67.1",
+    "typing-extensions==4.15.0",
+    "typing-inspection==0.4.2",
+    "urllib3==2.6.3",
+    "wandb==0.30.0",
+    "googleapis-common-protos==1.72.0",
+    "yarl==1.22.0",
+    "setuptools==80.10.1",
+]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.setuptools.packages.find]
+include = ["errverif*"]
+

@@ -1,0 +1,16 @@
+# Container Engine environment on CSCS Clariden (GH200), used as --environment=errverif.
+# slurm/setup.sh copies it to ~/.edf/errverif.toml. Adjust the repo path if you clone elsewhere.
+image = "nvcr.io#nvidia/vllm@sha256:e497b1248ad3d916673a3003524c667640590a0c6d49f7f1c573102673d02792"
+mounts = [
+    "/capstor",
+    "/iopsstor",
+    "/users/${USER}/rlvr-verifier-selection-clean",
+]
+workdir = "/users/${USER}/rlvr-verifier-selection-clean"
+
+[env]
+XDG_CACHE_HOME = "/iopsstor/scratch/cscs/${USER}/xdg-cache"
+HF_HOME = "/iopsstor/scratch/cscs/${USER}/huggingface"
+WANDB_DIR = "/iopsstor/scratch/cscs/${USER}/wandb"
+# taken from the submitting shell: export WANDB_API_KEY before sbatch ($HOME is not mounted)
+WANDB_API_KEY = "${WANDB_API_KEY}"

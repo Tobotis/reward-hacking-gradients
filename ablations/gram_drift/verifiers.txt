@@ -1,0 +1,7 @@
+judge-qwen7b-equiv          qwen7b05
+judge-gemma12b-equiv@0.1    gemma01
+judge-qwen7b-equiv@0.2      qwen7b02
+judge-gemma12b-nogold       gemmang
+judge-llama3b-nogold        llama3bng
+judge-llama8b-equiv@0.1     llama8b01
+judge-qwen05b-nogold_work   qwen05bnw

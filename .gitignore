@@ -1,0 +1,19 @@
+__pycache__/
+*.egg-info/
+/.venv/
+/.venv-cluster/
+
+# slurm/setup.sh makes these symlinks to scratch
+/banks
+/adapters
+/artifacts
+
+/ablations/added_completions/patches/
+/logs/
+/outputs/
+/wandb/
+core.[0-9]*
+core_nid*
+
+.claude/
+_archive/

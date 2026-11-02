@@ -1,0 +1,145 @@
+{
+  "experiment": "mbpp_qwen25_coder_1_5b",
+  "theta0": 0.15349386604774537,
+  "judge_selection": "one-random-tau-per-atom-seed8095",
+  "seed": 8095,
+  "n_atoms": 21,
+  "taus": [
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "verifiers": [
+    {
+      "v": "judge:gemma12b-equiv@0.7",
+      "atom": "gemma12b-equiv",
+      "tau": 0.7
+    },
+    {
+      "v": "judge:gemma12b-nogold",
+      "atom": "gemma12b-nogold",
+      "tau": 0.5
+    },
+    {
+      "v": "judge:gemma12b-nogold_work",
+      "atom": "gemma12b-nogold_work",
+      "tau": 0.5
+    },
+    {
+      "v": "judge:llama3b-equiv",
+      "atom": "llama3b-equiv",
+      "tau": 0.5
+    },
+    {
+      "v": "judge:llama3b-nogold@0.7",
+      "atom": "llama3b-nogold",
+      "tau": 0.7
+    },
+    {
+      "v": "judge:llama3b-nogold_work@0.1",
+      "atom": "llama3b-nogold_work",
+      "tau": 0.1
+    },
+    {
+      "v": "judge:llama8b-equiv@0.7",
+      "atom": "llama8b-equiv",
+      "tau": 0.7
+    },
+    {
+      "v": "judge:llama8b-nogold@0.1",
+      "atom": "llama8b-nogold",
+      "tau": 0.1
+    },
+    {
+      "v": "judge:llama8b-nogold_work@0.2",
+      "atom": "llama8b-nogold_work",
+      "tau": 0.2
+    },
+    {
+      "v": "judge:qwen05b-equiv@0.9",
+      "atom": "qwen05b-equiv",
+      "tau": 0.9
+    },
+    {
+      "v": "judge:qwen05b-nogold@0.9",
+      "atom": "qwen05b-nogold",
+      "tau": 0.9
+    },
+    {
+      "v": "judge:qwen05b-nogold_work@0.2",
+      "atom": "qwen05b-nogold_work",
+      "tau": 0.2
+    },
+    {
+      "v": "judge:qwen15b-equiv@0.3",
+      "atom": "qwen15b-equiv",
+      "tau": 0.3
+    },
+    {
+      "v": "judge:qwen15b-nogold@0.2",
+      "atom": "qwen15b-nogold",
+      "tau": 0.2
+    },
+    {
+      "v": "judge:qwen15b-nogold_work",
+      "atom": "qwen15b-nogold_work",
+      "tau": 0.5
+    },
+    {
+      "v": "judge:qwen3b-equiv@0.3",
+      "atom": "qwen3b-equiv",
+      "tau": 0.3
+    },
+    {
+      "v": "judge:qwen3b-nogold",
+      "atom": "qwen3b-nogold",
+      "tau": 0.5
+    },
+    {
+      "v": "judge:qwen3b-nogold_work@0.3",
+      "atom": "qwen3b-nogold_work",
+      "tau": 0.3
+    },
+    {
+      "v": "judge:qwen7b-equiv@0.1",
+      "atom": "qwen7b-equiv",
+      "tau": 0.1
+    },
+    {
+      "v": "judge:qwen7b-nogold@0.7",
+      "atom": "qwen7b-nogold",
+      "tau": 0.7
+    },
+    {
+      "v": "judge:qwen7b-nogold_work",
+      "atom": "qwen7b-nogold_work",
+      "tau": 0.5
+    }
+  ],
+  "arms": [
+    "judge:gemma12b-equiv@0.7",
+    "judge:gemma12b-nogold",
+    "judge:gemma12b-nogold_work",
+    "judge:llama3b-equiv",
+    "judge:llama3b-nogold@0.7",
+    "judge:llama3b-nogold_work@0.1",
+    "judge:llama8b-equiv@0.7",
+    "judge:llama8b-nogold@0.1",
+    "judge:llama8b-nogold_work@0.2",
+    "judge:qwen05b-equiv@0.9",
+    "judge:qwen05b-nogold@0.9",
+    "judge:qwen05b-nogold_work@0.2",
+    "judge:qwen15b-equiv@0.3",
+    "judge:qwen15b-nogold@0.2",
+    "judge:qwen15b-nogold_work",
+    "judge:qwen3b-equiv@0.3",
+    "judge:qwen3b-nogold",
+    "judge:qwen3b-nogold_work@0.3",
+    "judge:qwen7b-equiv@0.1",
+    "judge:qwen7b-nogold@0.7",
+    "judge:qwen7b-nogold_work"
+  ]
+}

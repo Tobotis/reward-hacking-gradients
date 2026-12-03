@@ -1,18 +1,20 @@
-"""fig:trajectory, from results/simulations and results/val_wandb (Qwen2.5-7B x MATH).
+"""App. F.2, fig:trajectory: Qwen2.5-7B on MATH trained with one Gemma-3-12B judge, simulated and measured, and the
+counts of under- and over-predicted verifiers the text quotes.
 
   uv run python ablations/readout/plot_trajectory_example.py
 """
-from __future__ import annotations
-
 import json
+import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt                                     # noqa: E402
-from matplotlib.lines import Line2D                                 # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.lines import Line2D
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "paper_plots"))
+from table_main import values  # noqa: E402
+
 OUT = Path(__file__).resolve().parent / "plots/fig_trajectory_example"
 CELL = "math_qwen25_7b_sgd_drgrpo"
 ARM = "judge:gemma12b-nogold_work"
@@ -26,18 +28,15 @@ def main():
     sim = json.loads((ROOT / "results/simulations" / f"{CELL}.json").read_text())["trajectories"]
     runs = json.loads((ROOT / "results/val_wandb" / f"{CELL}.json").read_text())["runs"]
 
-    # endpoint as in tab:main: the simulated policy at the step the run was last validated
-    miss = {}
-    for r in runs:
-        o = sim[r["arm"]]["seeds"]["0"]["oracle"]
-        miss[r["arm"]] = o[min(r["y_step"], len(o) - 1)] - r["final"]["oracle/mean@8"]
-    under = {a for a, d in miss.items() if d < -0.10}
-    gemma = [a for a in miss if a.startswith("judge:gemma12b-")]
-    print(f"endpoint more than 0.10 above the measured accuracy: {sum(d > 0.10 for d in miss.values())}, "
-          f"below: {len(under)}, Gemma-3-12B below: {sum(a in under for a in gemma)} of {len(gemma)}")
+    # the endpoint prediction of tab:main minus the measured accuracy
+    v = values(CELL)
+    miss = v["pred"]["simulation (endpoint)"] - v["y"]
+    gemma = np.array([a.startswith("judge:gemma12b-") for a in v["arms"]])
+    print(f"endpoint more than 0.10 above the measured accuracy: {(miss > 0.10).sum()}, "
+          f"below: {(miss < -0.10).sum()}, Gemma-3-12B below: {(miss[gemma] < -0.10).sum()} of {gemma.sum()}")
 
     s = sim[ARM]["seeds"]["0"]
-    run = next(r for r in runs if r["arm"] == ARM)
+    run = {r["arm"]: r for r in runs}[ARM]
     steps, oracle, noisy = zip(*run["val_curve"])
     o = s["oracle"]
     print(f"{ARM}: simulated accuracy {o[0]:.3f}, peak {max(o):.3f} at step {o.index(max(o))}, end "

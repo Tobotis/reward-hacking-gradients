@@ -8,6 +8,7 @@ from dataclasses import fields
 from math import exp
 from pathlib import Path
 
+import numpy as np
 import torch
 from tqdm.auto import tqdm
 
@@ -97,15 +98,15 @@ def _prompt_fold(d, P, fold):
     return d2, sel
 
 
-# one bank (the whole kernel, or one prompt fold (P, f)): simulate every verifier in one matmul,
-# write the run
-def _simulate_one(cfg, gram, d_full, hitvec_full, dev, *, m, fold=None):
+# one bank (the whole kernel, or one prompt fold (P, f)): simulate every verifier in one matmul, write the run
+def _simulate_one(cfg, gram, d_full, hitvec_full, dev, *, m, fold=None, keep=()):
     grad_clip, eta, steps = cfg.train_max_grad_norm, cfg.train_learning_rate, cfg.train_max_steps
     mode = "dr_grpo" + (f"_gc{grad_clip:g}" if grad_clip else "")   # the loss tag
     P, f = fold if fold is not None else (None, None)
     dest = _sim_path(cfg, mode=mode, verifiers=list(hitvec_full), fold=(P, m, f) if fold else None,
                      covered_rows=P * m if fold else len(d_full["row_index"]))
-    if dest.exists():
+    policy = dest.parent / "policy" / dest.with_suffix(".policy.npz").name      # --keep-policy's output, in policy/
+    if dest.exists() and (not keep or policy.exists()):
         print(f"  skip, already on disk: {dest.name}")
         return
     if fold:
@@ -121,6 +122,7 @@ def _simulate_one(cfg, gram, d_full, hitvec_full, dev, *, m, fold=None):
     hitvec = {nm: h if sel is None else h[sel] for nm, h in hitvec_full.items()}
     names = list(hitvec)
     R = torch.stack([hitvec[nm].float() for nm in names], dim=1)   # (N, V): the judge's accept
+    
     # share of prompts with >= 1 false positive in the bank (low = support-capped rho)
     cov = {nm: float(d["prompt_idx"][hitvec[nm] & (correct < 0.5)].unique().numel()) / ng
            for nm in names}
@@ -133,8 +135,8 @@ def _simulate_one(cfg, gram, d_full, hitvec_full, dev, *, m, fold=None):
     print("-" * len(hdr))
     tb = sim.simulate(K, R.to(dev), correct.to(dev), gid.to(dev), ng, eta, steps,   # all verifiers, 
                       grad_clip=grad_clip, num_generations=cfg.train_num_generations,
-                      max_completion_length=float(cfg.max_completion_tokens))
-    trajectories = {}                                    # verifier -> {"seeds": {"0": series}}
+                      max_completion_length=float(cfg.max_completion_tokens), keep=frozenset(keep))
+    trajectories = {}                             # verifier -> {"seeds": {"0": series}}
     for vi, nm in enumerate(names):               # slice each verifier out of the (steps, V) arrays
         ser = {k: [row[vi] for row in tb[k]] for k in sim.METRICS}
         trajectories[nm] = {"seeds": {"0": ser}}
@@ -146,37 +148,58 @@ def _simulate_one(cfg, gram, d_full, hitvec_full, dev, *, m, fold=None):
             "max_completion_length": float(cfg.max_completion_tokens), "bank_samples": cfg.bank_samples,
             "covered_rows": G.shape[0], "sketch_k": d.get("metadata", {}).get("k_per_layer"),
             "grad_clip": grad_clip, "gram": os.path.basename(gram)}
-    with open(dest, "w") as fh:
-        json.dump({**meta, "trajectories": trajectories}, fh)
-    print(f"wrote {dest}")
+    if not dest.exists():
+        with open(dest, "w") as fh:
+            json.dump({**meta, "trajectories": trajectories}, fh)
+        print(f"wrote {dest}")
+
+    # the log-policy over each prompt's completions at the kept steps, with what the bank says of them
+    if keep:
+        rows, _ = sim._group_rows(gid, ng)
+        policy.parent.mkdir(exist_ok=True)
+        np.save(policy.with_suffix(".npy"), torch.stack(tb["policy"]).numpy())    # (steps, P, m, V)
+        np.savez(policy, steps=np.array(sorted(set(keep))), verifiers=np.array(names),
+                 bank_row=d["row_index"][rows].numpy(), correct=correct[rows].bool().numpy(),
+                 accept=R[rows].bool().numpy())
+        print(f"wrote {policy.with_suffix('.npy').name} and {policy.name}")
 
 
 def main():
     cfg, argv = parse_config_cli()
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default="cpu")                       
-    ap.add_argument("--gram", default=None)# default: the bank's k=K_PER_LAYER sketch
-    ap.add_argument("--verifiers", "-v", nargs="+", metavar="NAME")  # default:sim_verifiers.txt
+    ap.add_argument("--gram", default=None)                          # default: the bank's k=K_PER_LAYER sketch
+    ap.add_argument("--verifiers", "-v", nargs="+", metavar="NAME")  # default: sim_verifiers.txt (i.e. all verifiers)
+
     # simulate every disjoint fold of P prompts instead of the whole bank
     ap.add_argument("--n-prompts", type=int, nargs="+", default=None, metavar="P")
-    args = ap.parse_args(argv)
 
-    gram = args.gram or str(sketch_path(cfg, K_PER_LAYER))
-    bank_jsonl, _ = bank_paths(cfg)
+    # also save the log-policy over the bank at these steps (whole bank only)
+    ap.add_argument("--keep-policy", type=int, nargs="+", default=(), metavar="STEP")
+
+    args = ap.parse_args(argv)
+    if args.keep_policy and (args.n_prompts or max(args.keep_policy) >= cfg.train_max_steps):
+        raise SystemExit(f"--keep-policy: whole bank only, steps below {cfg.train_max_steps}")
+
+    gram = args.gram or str(sketch_path(cfg, K_PER_LAYER))           # default file path for this gram
+    bank_jsonl, _ = bank_paths(cfg)                                  # get bank jsonl path
+
     missing = [str(p) for p in (gram, bank_jsonl) if not os.path.exists(p)]
     if missing:
         raise SystemExit(f"not found: {', '.join(missing)}")
+
     print(f"gram: {gram}")
 
-    # built once, then reused by every fold
+    # load only once
     d_full = load_kernel_artifact(gram) # shard manifest or whole sketch
     col = load_bank_correct(bank_jsonl) # labels only
     fresh = torch.tensor([bool(col[int(i)]) for i in d_full["row_index"]])
     n_stale = int((fresh != d_full["correct"].bool()).sum())
+
     if n_stale:
-        print(f"  correct: {n_stale} row(s) differ from the kernel artifact -- using the bank "
-              f"({bank_jsonl.name}). the artifact was built under a different oracle")
-    d_full["correct"] = fresh
+        print(f"correct: {n_stale} row(s) differ from the kernel artifact -- using the bank "
+              f"({bank_jsonl.name}). Artifact was built under a different oracle")
+    d_full["correct"] = fresh # use the labels from the bank file 
 
     names = args.verifiers or Path("sim_verifiers.txt").read_text().split()
     # resolved on the whole bank, then sliced per fold: a row's hit does not depend on the others
@@ -187,7 +210,7 @@ def main():
     gid, ng = _group_ids(d_full["prompt_idx"])
     _, m = sim._group_rows(gid, ng)
     if not args.n_prompts:
-        _simulate_one(cfg, gram, d_full, hitvec_full, dev, m=m)
+        _simulate_one(cfg, gram, d_full, hitvec_full, dev, m=m, keep=args.keep_policy)
     for P in args.n_prompts or []:
         P = min(P, ng)
         for f in range(ng // P):                          # every disjoint fold of P prompts

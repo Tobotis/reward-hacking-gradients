@@ -1,4 +1,4 @@
-"""Figure 1: fig1a_youden.pdf and fig1b_teaser.pdf, from the numbers of table_main.py.
+"""Figure 1: fig1a_youden.pdf and fig1b_teaser_peak.pdf, from the numbers of table_main.py.
 
   uv run python paper_plots/plot_fig1.py
 """
@@ -18,16 +18,12 @@ HEIGHT = 2.25
 SEVEN = "math_qwen25_7b_sgd_drgrpo"
 INK, MUTED = "#1f2328", "#6b7280"
 BARS = {"simulation (endpoint)": ("gradient-based sim (endpoint)", "#9dc3e0"),
-        "simulation (step 20)": ("gradient-based sim (step 20)", "#5b9bd1"),
+        "simulation (peak)": ("gradient-based sim (peak)", "#5b9bd1"),
         "Youden's J": ("Youden's $J$", "#AA3377"),
         "precision": ("precision", "#CCBB44")}
 SHORT = {"math_qwen25_1_5b": "Qwen2.5\n1.5B", "math_qwen25_7b_sgd_drgrpo": "Qwen2.5\n7B",
          "math_llama31_8b_base_bs120": "Llama-3.1\n8B", "mbpp_qwen25_coder_1_5b": "Coder\n1.5B",
          "mbpp_qwen25_coder_7b": "Coder\n7B"}
-MODEL_COLOR = {"qwen05b": "#c0504d", "qwen15b": "#e0873a", "qwen3b": "#9a6a3a",
-               "qwen7b": "#8064a2", "llama3b": "#3b6ea5", "llama8b": "#4f9153",
-               "gemma12b": "#00857e"}
-PROMPT_MARKER = {"equiv": "o", "nogold": "s", "nogold_work": "^"}
 
 plt.rcParams.update({"font.family": "serif", "font.size": 7, "axes.linewidth": 0.6,
                      "pdf.fonttype": 42, "ps.fonttype": 42})
@@ -68,7 +64,7 @@ def fig1b():
     ax.set_position([pos.x0, pos.y0, pos.width, pos.height + (1 - 3 / 72 / HEIGHT) - legend_top])
     fig.text(0.012, 0.99, "(b)", fontsize=9, fontweight="bold", va="top", ha="left")
     for ext in ("pdf", "png"):
-        fig.savefig(HERE / f"fig1b_teaser.{ext}", dpi=300)
+        fig.savefig(HERE / f"fig1b_teaser_peak.{ext}", dpi=300)
     y0, y1 = ax.get_position().y0, ax.get_position().y1
     plt.close(fig)
     return y0, y1
@@ -94,17 +90,12 @@ def base_label(fig, ax, t0, x, y):
 def fig1a(by0: float, by1: float):
     v = values(SEVEN)
     x, y, t0, rho = v["pred"]["Youden's J"], v["y"], v["t0"], v["rho"]["Youden's J"]
-    groups = [tuple(a.split(":", 1)[1].partition("@")[0].split("-", 1)) for a in v["arms"]]
 
     fig = plt.figure(figsize=(2.61, HEIGHT))
     ax = fig.add_axes([0.2, 0.1, 0.7, 0.6])
     ax.axhline(t0, color=MUTED, lw=0.6, ls=(0, (3, 2)), zorder=1)
-    for model, color in MODEL_COLOR.items():
-        for prompt, marker in PROMPT_MARKER.items():
-            idx = [i for i, g in enumerate(groups) if g == (model, prompt)]
-            if idx:
-                ax.scatter(x[idx], y[idx], s=34, marker=marker, c=color, alpha=0.9,
-                           linewidths=0.3, edgecolors="white", zorder=3)
+    # every judge in one color that panel (b) does not use, so that only A and B stand out
+    ax.scatter(x, y, s=34, c="#138a6e", alpha=0.75, linewidths=0.3, edgecolors="white", zorder=3)
     ax.set_xlim(x.min() - 0.05 * (x.max() - x.min()), x.max() + 0.05 * (x.max() - x.min()))
     ax.set_ylim(y.min() - 0.05 * (y.max() - y.min()), y.max() + 0.05 * (y.max() - y.min()))
     ax.set_xlabel("Youden's $J = \\mathrm{TPR} - \\mathrm{FPR}$", fontsize=7, color=INK, labelpad=2)

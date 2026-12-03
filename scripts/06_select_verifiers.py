@@ -5,11 +5,11 @@ import zlib
 from pathlib import Path
 
 from errverif.banks import bank_paths, load_bank_correct
-from errverif.config import load_config
+from errverif.config import DEFAULT_CONFIG, load_config
 from errverif.judge import TAUS
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--config", default=None)
+ap.add_argument("--config", default=DEFAULT_CONFIG)
 
 args = ap.parse_args()
 cfg = load_config(args.config)

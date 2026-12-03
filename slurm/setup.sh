@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup on Clariden, from the repo root on a login node:
+# One-time setup on clariden cluster, from the repo root on a login node:
 #   ACCOUNT=<project> bash slurm/setup.sh
 # Builds the venv .venv-cluster on top of the container, with the versions of slurm/environment.lock.
 set -euo pipefail

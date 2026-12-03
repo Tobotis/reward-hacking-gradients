@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Grade finished runs' training rollouts with the oracle (MBPP+: the unit tests), one python per run.
-#   sbatch --account=<proj> slurm/09_grade_rollouts.sbatch <experiment> <run> [<run> ...]
+# Grade the rollouts of finished runs with the oracle (MBPP+: the unit tests)
+#  sbatch --account=<proj> slurm/09_grade_rollouts.sbatch <experiment> <run> [<run> ...]
 # reads:  adapters/<experiment>/<run>/rollouts/<step>.jsonl
-# writes: results/rollout_oracle/<experiment>/<run>.json, or as ROLLOUT_ARGS says ("--out ... --tag ...")
+# writes: results/rollout_oracle/<experiment>/<run>.json
 #SBATCH --job-name=errverif-grade-rollouts
 #SBATCH --partition=normal
 #SBATCH --nodes=1

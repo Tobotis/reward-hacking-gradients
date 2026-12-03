@@ -12,5 +12,4 @@ workdir = "/users/${USER}/rlvr-verifier-selection-clean"
 XDG_CACHE_HOME = "/iopsstor/scratch/cscs/${USER}/xdg-cache"
 HF_HOME = "/iopsstor/scratch/cscs/${USER}/huggingface"
 WANDB_DIR = "/iopsstor/scratch/cscs/${USER}/wandb"
-# taken from the submitting shell: export WANDB_API_KEY before sbatch ($HOME is not mounted)
 WANDB_API_KEY = "${WANDB_API_KEY}"

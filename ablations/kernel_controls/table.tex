@@ -1,0 +1,24 @@
+\begingroup\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& Qwen2.5 & Qwen2.5 & Llama & Coder & Coder & \\
+& 1.5B & 7B & 3.1-8B & 1.5B & 7B & mean \\
+\midrule
+\multicolumn{7}{l}{\textit{simulation read at the endpoint}} \\
+\quad full kernel & \underline{+0.778} & +0.394 & +0.502 & \underline{+0.533} & \textbf{+0.873} & \underline{+0.616} \\
+\quad gradients shuffled per prompt & +0.620 & +0.457 & +0.327 & +0.342 & +0.478 & +0.445 \\
+\quad within-prompt kernel only & +0.307 & +0.412 & +0.410 & +0.465 & $-$0.237 & +0.271 \\
+\quad $K = cI$ & +0.624 & +0.572 & +0.476 & +0.077 & $-$0.030 & +0.344 \\
+\multicolumn{7}{l}{\textit{simulation read at the peak}} \\
+\quad full kernel & \textbf{+0.787} & \textbf{+0.743} & +0.536 & +0.527 & \underline{+0.865} & \textbf{+0.692} \\
+\quad gradients shuffled per prompt & +0.621 & +0.458 & +0.322 & +0.345 & +0.478 & +0.445 \\
+\quad within-prompt kernel only & +0.560 & \underline{+0.695} & \textbf{+0.576} & +0.426 & $-$0.109 & +0.430 \\
+\quad $K = cI$ & +0.624 & +0.572 & +0.301 & +0.077 & $-$0.030 & +0.309 \\
+\multicolumn{7}{l}{\textit{simulation read after one step}} \\
+\quad full kernel & +0.402 & +0.372 & \underline{+0.541} & $-$0.037 & $-$0.353 & +0.185 \\
+\multicolumn{7}{l}{\textit{verdicts only}} \\
+\quad per-prompt precision & +0.503 & +0.371 & +0.301 & \textbf{+0.563} & +0.828 & +0.513 \\
+\quad per-prompt $J$ & +0.576 & +0.590 & +0.311 & $-$0.181 & $-$0.041 & +0.251 \\
+\bottomrule
+\end{tabular}
+\endgroup

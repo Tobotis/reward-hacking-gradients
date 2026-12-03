@@ -4,8 +4,6 @@ first 128 prompts x 256 completions of the bank (rows 0..32767). Writes results/
     python ablations/gram_drift/drift.py --config math_qwen25_7b_sgd_drgrpo --device cuda
 """
 
-from __future__ import annotations
-
 import argparse
 import importlib.util
 import json

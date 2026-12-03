@@ -1,17 +1,26 @@
-#check2
-from __future__ import annotations
-import json
-import os
+import shlex
 import sys
-from dataclasses import asdict, dataclass, fields, replace
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
-
-
 
 """
 Every experiment is described by a config, which contains all the specification
 """
+
+# =========================================================================================
+# Prompts ("{question}" is substituted literally)
+# =========================================================================================
+
+# default MATH prompt (Qwen2.5-7B)
+BOXED_PROMPT = "{question}\n" + r"Please reason step by step, and put your final answer within \boxed{}."
+
+# less instruction-heavy prompt
+ABEL_PROMPT = "Question:\n{question}\nAnswer:\nLet's think step by step.\n"
+
+# standard MBPP prompt used in Austin et al.
+MBPP_PROMPT = ("You are an expert Python programmer.\n\n{question}\n\n"
+               "Return the complete function in a single ```python block.")
 
 
 @dataclass(frozen=True)
@@ -22,26 +31,24 @@ class ExperimentConfig:
     model_id: str = "Qwen/Qwen2.5-7B"
     model_revision: str | None = "d149729398750b98c0af14eb82c78cfe92750796"   
 
-    # "{question}" is substituted by literal
-    prompt_template: str = "{question}\n" + r"Please reason step by step, and put your final answer within \boxed{}."
+    prompt_template: str = BOXED_PROMPT
     use_chat_template: bool = False # we never train on chat template for base models 
 
     # --- task ------------------------------------------------------------
     task: str = "math"                                # dataset key in errverif.data.DATASETS
-    math_levels: tuple[int, ...] | None = (3, 4, 5)
+    math_levels: tuple[int, ...] | None = (3, 4, 5)   # only relevant for MATH dataset
     
-
     # --- the bank: P prompts x M completions sampled from pi_0 ----------
-    bank_prompts: int = 1024            # P
+    bank_prompts: int = 1024            # P, number of prompts
     bank_samples: int = 256             # M, completions per prompt
     val_prompts: int = 128              # the in-bank fold verl scores every test_freq
-    train_prompts: int | None = None    # None = the bank's prompts; else >= bank_prompts
+    train_prompts: int = 0              # 0 = the bank's prompts, otherwise >= bank_prompts
     train_num_generations: int = 8      # GRPO group size
 
     # --- seeds ----------------------------------------------------------
     # draws which prompts and which completions in the bank filename
-    bank_seed: int = 43
-    bank_resample: int = 0      # > 0 redraws completions on the SAME prompts, for growing M afterwards
+    bank_seed: int = 43         # data seed 
+    bank_resample: int = 0      # changes the "sampling namespace", for growing M afterwards
     train_data_seed: int = 44   # batch order (verl data.seed), vLLM generation has no seed
     vllm_seed: int = 0          # offline vllm seed
 
@@ -90,25 +97,9 @@ def register(name: str, cfg: ExperimentConfig) -> ExperimentConfig:
     REGISTRY[name] = cfg
     return cfg
 
-def list_experiments() -> list[str]:
-    return sorted(REGISTRY)
-
 # MAIN experiment: Qwen2.5-7B base policy on MATH (MATH-lighteval, levels 3-5)
 MATH_QWEN25_7B_SGD_DRGRPO = register("math_qwen25_7b_sgd_drgrpo",
                                      ExperimentConfig(bank_samples=512))
-DEFAULT_CONFIG = "math_qwen25_7b_sgd_drgrpo"
-
-# less instruction-heavy prompt
-ABEL_PROMPT = "Question:\n{question}\nAnswer:\nLet's think step by step.\n"
-
-MATH_LLAMA31_8B_BASE = register("math_llama31_8b_base", ExperimentConfig(
-    model_id="meta-llama/Llama-3.1-8B",
-    model_revision="d04e592bb4f6aa9cfee91e2e20afa771667e1d4b",
-    use_chat_template=False,          # base: no template exists to apply (otherwise verl crashes)
-    prompt_template=ABEL_PROMPT,      
-    math_levels=(1, 2),               # simpleRL-zoo like (they use gsm8k and lv 1 only though)
-    train_batch_prompts=48,           #
-))
 
 MATH_LLAMA31_8B_BASE_BS120 = register("math_llama31_8b_base_bs120", ExperimentConfig(
     model_id="meta-llama/Llama-3.1-8B",
@@ -131,13 +122,7 @@ MATH_QWEN25_1_5B = register("math_qwen25_1_5b", ExperimentConfig(
 
 
 # ---- MBPP+ --------------------------------------------------------------------------------
-# evalplus/mbppplus ships 378 problems in one split, 377 of which have a reference that passes our
-# harness. 
-
-# standard prompt used in Austin et al.:
-MBPP_PROMPT = ("You are an expert Python programmer.\n\n{question}\n\n"
-               "Return the complete function in a single ```python block.")
-
+# evalplus/mbppplus ships 378 problems in one split, 377 of which have a reference that passes our harness. 
 
 # bank_prompts = every usable problem, nothing is held out
 MBPP = dict(task="mbpp", prompt_template=MBPP_PROMPT, bank_prompts=377,
@@ -158,102 +143,52 @@ MBPP_QWEN25_CODER_7B = register("mbpp_qwen25_coder_7b", ExperimentConfig(
 ))
 
 
+DEFAULT_CONFIG = "math_qwen25_7b_sgd_drgrpo"
 
 
+# =========================================================================================
+# Loading + CLI overrides
+# A config is a spec: the registered name plus key=value overrides, e.g.
+# "mbpp_qwen25_coder_1_5b train_data_seed=45". The same tokens are on the command line, in
+# ERRVERIF_CONFIG (for the reward workers) and in <run_dir>/config_spec.txt.
+# =========================================================================================
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# ====================
-
-
-
-# ---- CLI override ----
-def _override(value: str, current: Any) -> Any:
+# parse a "key=value" override string into the type of the field's current value
+def _parse(value: str, current: Any) -> Any:
     if isinstance(current, bool):
         return value.strip().lower() in ("1", "true", "yes", "on")
-    if isinstance(current, Path):
-        return Path(value)
-    if isinstance(current, tuple):
-        return tuple(x for x in value.split(",") if x)
+    if isinstance(current, tuple):                       # elements take the type of the current ones
+        cast = type(current[0]) if current else str
+        return tuple(cast(x) for x in value.split(",") if x)
     if current is None:
         return value
     return type(current)(value)
 
 
-# load the config by name and add overrides if necessary
-def load_config(name: str | None = None, overrides: list[str] | tuple[str, ...] = ()) -> ExperimentConfig:
-    name = name or os.environ.get("ERRVERIF_CONFIG", DEFAULT_CONFIG)
-    if name not in REGISTRY:
-        raise KeyError(f"unknown config {name!r}; choose from {list_experiments()}")
-
+# the config a spec describes: the registered config with the overrides applied in order
+def load_config(spec: str) -> ExperimentConfig:
+    name, *overrides = shlex.split(spec)
     cfg = REGISTRY[name]
-    valid = {f.name for f in fields(cfg)}
-
-    # do overrides
     for ov in overrides:
-        if "=" not in ov:
-            raise ValueError(f"bad override {ov!r}; expected key=value")
         key, val = ov.split("=", 1)
-        if key not in valid:
-            raise KeyError(f"unknown field {key!r} in override {ov!r}")
-        cfg = replace(cfg, **{key: _override(val, getattr(cfg, key))})
+        cfg = replace(cfg, **{key: _parse(val, getattr(cfg, key))})
     return cfg
 
 
+# the spec on a command line: --config NAME (DEFAULT_CONFIG without it) plus every bare
+# key=value token. Returns (spec, the arguments left for the script's own argparse)
+def cli_spec(argv: list[str]) -> tuple[str, list[str]]:
+    name = DEFAULT_CONFIG
+    if "--config" in argv:
+        i = argv.index("--config")
+        name = argv[i + 1]
+        argv = argv[:i] + argv[i + 2:]
+    overrides = [a for a in argv if "=" in a and not a.startswith("-")]
+    remaining = [a for a in argv if a not in overrides]
+    return shlex.join([name, *overrides]), remaining
 
-# override the config from the CLI, returning (cfg, remaining_argv)
+
+# the config from this process's command line, returning (cfg, remaining_argv)
 def parse_config_cli() -> tuple[ExperimentConfig, list[str]]:
-    argv = sys.argv[1:]                 # get all the arguments
-    name: str | None = None
-    overrides: list[str] = []
-    remaining: list[str] = []
-    i = 0
-    while i < len(argv):
-        a = argv[i]
-        if a in ("--config", "-c") and i + 1 < len(argv):
-            name = argv[i + 1]
-            i += 2
-        elif "=" in a and not a.startswith("-"):
-            overrides.append(a)
-            i += 1
-        else:
-            remaining.append(a)
-            i += 1
-    return load_config(name, overrides), remaining
-
-
-# =========================================================================================
-# slug + manifest.
-# =========================================================================================
-
-# convert config to dict
-def config_dict(cfg: ExperimentConfig) -> dict[str, Any]:
-    d = asdict(cfg)
-    for k, v in d.items():
-        if isinstance(v, Path):
-            d[k] = str(v)
-        elif isinstance(v, tuple):
-            d[k] = list(v)
-    return d
-
-# save a config in a json file
-def save_resolved_config(cfg: ExperimentConfig, path: str | Path) -> None:
-    Path(path).write_text(json.dumps(config_dict(cfg), indent=2, default=str) + "\n")
-
-
+    spec, remaining = cli_spec(sys.argv[1:])
+    return load_config(spec), remaining

@@ -1,8 +1,7 @@
 # Results
 
-The data behind the paper's tables and figures, one file per model-task pair (`<pair>` is a config
-in `errverif/config.py`). Verifiers are named `judge:<model>-<template>[@<tau>]`, threshold 0.5
-without `@<tau>`.
+This directory contains the data behind the paper's tables and figures, one file per model-task pair (`<pair>` is a config in `errverif/config.py`).
+ Verifiers are named `judge:<model>-<template>[@<tau>]`, threshold 0.5 without `@<tau>`.
 
 - `simulations/<pair>.json`: the simulated training of all 126 verifiers (`scripts/04_simulate.py`).
   `trajectories[<verifier>]["seeds"]["0"][<metric>][t]` after `t` updates:
@@ -30,5 +29,8 @@ without `@<tau>`.
   The `oracle` of the last step is the run's measured accuracy.
 - `rates/<pair>/judge_rates.json`: `{"<model>-<template>@<tau>": [TPR, FPR]}` on the pair's bank
   (`scripts/05_verifier_rates.py`)
+- `rates/<pair>/prompt_precision.json`: `{"<model>-<template>@<tau>": per-prompt precision}`, the precision within
+  each prompt of the bank averaged over the prompts; a prompt on which the verifier accepts nothing counts with its
+  share of correct completions (`scripts/05_verifier_rates.py`)
 - `selected_verifiers_<pair>.json`: the 21 verifiers trained on the pairs that don't train all 126,
   one random threshold per judge and template (`scripts/06_select_verifiers.py`)

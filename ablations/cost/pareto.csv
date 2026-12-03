@@ -1,0 +1,237 @@
+pair,method,setting,gpu_h,rho,sd
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",whole bank,165.903,0.3942,0.0000
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",whole bank,165.903,0.8760,0.0000
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",whole bank,165.903,0.7433,0.0000
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",1/2 of M,82.952,0.5118,0.0201
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",1/2 of M,82.952,0.8719,0.0073
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",1/2 of M,82.952,0.7140,0.0133
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",1/4 of M,41.476,0.5651,0.0188
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",1/4 of M,41.476,0.8618,0.0093
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",1/4 of M,41.476,0.7299,0.0166
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",1/8 of M,20.738,0.5771,0.0296
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",1/8 of M,20.738,0.8244,0.0182
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",1/8 of M,20.738,0.6978,0.0173
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",1/16 of M,10.369,0.5872,0.0242
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",1/16 of M,10.369,0.7516,0.0196
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",1/16 of M,10.369,0.6284,0.0198
+math_qwen25_7b_sgd_drgrpo,"simulation, endpoint",1/32 of M,5.184,0.5835,0.0223
+math_qwen25_7b_sgd_drgrpo,"simulation, step 20",1/32 of M,5.184,0.6738,0.0198
+math_qwen25_7b_sgd_drgrpo,"simulation, peak",1/32 of M,5.184,0.5924,0.0212
+math_qwen25_7b_sgd_drgrpo,J,whole bank,66.044,0.6376,0.0000
+math_qwen25_7b_sgd_drgrpo,precision,whole bank,66.044,0.3131,0.0000
+math_qwen25_7b_sgd_drgrpo,J,1/2 of M,33.022,0.6377,0.0006
+math_qwen25_7b_sgd_drgrpo,precision,1/2 of M,33.022,0.3126,0.0019
+math_qwen25_7b_sgd_drgrpo,J,1/4 of M,16.511,0.6375,0.0010
+math_qwen25_7b_sgd_drgrpo,precision,1/4 of M,16.511,0.3122,0.0040
+math_qwen25_7b_sgd_drgrpo,J,1/8 of M,8.255,0.6374,0.0013
+math_qwen25_7b_sgd_drgrpo,precision,1/8 of M,8.255,0.3123,0.0067
+math_qwen25_7b_sgd_drgrpo,J,1/16 of M,4.128,0.6376,0.0019
+math_qwen25_7b_sgd_drgrpo,precision,1/16 of M,4.128,0.3093,0.0127
+math_qwen25_7b_sgd_drgrpo,J,1/32 of M,2.064,0.6374,0.0030
+math_qwen25_7b_sgd_drgrpo,precision,1/32 of M,2.064,0.3028,0.0195
+math_qwen25_7b_sgd_drgrpo,J,1/64 of M,1.032,0.6377,0.0037
+math_qwen25_7b_sgd_drgrpo,precision,1/64 of M,1.032,0.3027,0.0277
+math_qwen25_7b_sgd_drgrpo,early RL,step 20,158.819,0.5780,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 40,273.389,0.7371,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 60,388.189,0.7865,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 80,503.844,0.8211,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 100,621.059,0.8574,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 120,737.629,0.8573,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 140,855.686,0.8979,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 160,973.121,0.9173,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 180,1092.576,0.9264,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 200,1213.526,0.9500,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 220,1337.672,0.9602,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 240,1464.484,0.9647,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 260,1593.380,0.9755,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 280,1723.076,0.9746,0.0000
+math_qwen25_7b_sgd_drgrpo,early RL,step 300,1857.349,1.0000,0.0000
+math_qwen25_1_5b,"simulation, endpoint",whole bank,47.183,0.7779,0.0000
+math_qwen25_1_5b,"simulation, step 20",whole bank,47.183,0.6587,0.0000
+math_qwen25_1_5b,"simulation, peak",whole bank,47.183,0.7870,0.0000
+math_qwen25_1_5b,"simulation, endpoint",1/2 of M,23.591,0.7724,0.0132
+math_qwen25_1_5b,"simulation, step 20",1/2 of M,23.591,0.6588,0.0054
+math_qwen25_1_5b,"simulation, peak",1/2 of M,23.591,0.7809,0.0127
+math_qwen25_1_5b,"simulation, endpoint",1/4 of M,11.796,0.7727,0.0127
+math_qwen25_1_5b,"simulation, step 20",1/4 of M,11.796,0.6507,0.0080
+math_qwen25_1_5b,"simulation, peak",1/4 of M,11.796,0.7791,0.0127
+math_qwen25_1_5b,"simulation, endpoint",1/8 of M,5.898,0.7666,0.0121
+math_qwen25_1_5b,"simulation, step 20",1/8 of M,5.898,0.6465,0.0178
+math_qwen25_1_5b,"simulation, peak",1/8 of M,5.898,0.7699,0.0119
+math_qwen25_1_5b,"simulation, endpoint",1/16 of M,2.949,0.7461,0.0222
+math_qwen25_1_5b,"simulation, step 20",1/16 of M,2.949,0.6466,0.0174
+math_qwen25_1_5b,"simulation, peak",1/16 of M,2.949,0.7486,0.0222
+math_qwen25_1_5b,"simulation, endpoint",1/32 of M,1.474,0.7026,0.0240
+math_qwen25_1_5b,"simulation, step 20",1/32 of M,1.474,0.6264,0.0313
+math_qwen25_1_5b,"simulation, peak",1/32 of M,1.474,0.7033,0.0240
+math_qwen25_1_5b,J,whole bank,24.880,0.6070,0.0000
+math_qwen25_1_5b,precision,whole bank,24.880,0.4252,0.0000
+math_qwen25_1_5b,J,1/2 of M,12.440,0.6068,0.0016
+math_qwen25_1_5b,precision,1/2 of M,12.440,0.4233,0.0085
+math_qwen25_1_5b,J,1/4 of M,6.220,0.6068,0.0023
+math_qwen25_1_5b,precision,1/4 of M,6.220,0.4222,0.0106
+math_qwen25_1_5b,J,1/8 of M,3.110,0.6070,0.0036
+math_qwen25_1_5b,precision,1/8 of M,3.110,0.4188,0.0178
+math_qwen25_1_5b,J,1/16 of M,1.555,0.6069,0.0047
+math_qwen25_1_5b,precision,1/16 of M,1.555,0.4229,0.0189
+math_qwen25_1_5b,J,1/32 of M,0.778,0.6073,0.0067
+math_qwen25_1_5b,precision,1/32 of M,0.778,0.4278,0.0272
+math_qwen25_1_5b,J,1/64 of M,0.389,0.6065,0.0098
+math_qwen25_1_5b,precision,1/64 of M,0.389,0.4315,0.0355
+math_qwen25_1_5b,early RL,step 20,104.304,0.0697,0.0000
+math_qwen25_1_5b,early RL,step 40,165.038,0.2328,0.0000
+math_qwen25_1_5b,early RL,step 60,228.473,0.5807,0.0000
+math_qwen25_1_5b,early RL,step 80,293.878,0.7008,0.0000
+math_qwen25_1_5b,early RL,step 100,361.966,0.8097,0.0000
+math_qwen25_1_5b,early RL,step 120,433.131,0.7818,0.0000
+math_qwen25_1_5b,early RL,step 140,508.753,0.7990,0.0000
+math_qwen25_1_5b,early RL,step 160,586.526,0.8442,0.0000
+math_qwen25_1_5b,early RL,step 180,673.945,0.8938,0.0000
+math_qwen25_1_5b,early RL,step 200,769.197,0.9142,0.0000
+math_qwen25_1_5b,early RL,step 220,865.977,0.9179,0.0000
+math_qwen25_1_5b,early RL,step 240,964.294,0.9216,0.0000
+math_qwen25_1_5b,early RL,step 260,1063.495,0.9378,0.0000
+math_qwen25_1_5b,early RL,step 280,1162.354,0.9645,0.0000
+math_qwen25_1_5b,early RL,step 300,1263.128,1.0000,0.0000
+math_llama31_8b_base_bs120,"simulation, endpoint",whole bank,67.805,0.5016,0.0000
+math_llama31_8b_base_bs120,"simulation, step 20",whole bank,67.805,0.5588,0.0000
+math_llama31_8b_base_bs120,"simulation, peak",whole bank,67.805,0.5357,0.0000
+math_llama31_8b_base_bs120,"simulation, endpoint",1/2 of M,33.903,0.4842,0.0312
+math_llama31_8b_base_bs120,"simulation, step 20",1/2 of M,33.903,0.5803,0.0194
+math_llama31_8b_base_bs120,"simulation, peak",1/2 of M,33.903,0.4826,0.0221
+math_llama31_8b_base_bs120,"simulation, endpoint",1/4 of M,16.951,0.4211,0.0273
+math_llama31_8b_base_bs120,"simulation, step 20",1/4 of M,16.951,0.5425,0.0302
+math_llama31_8b_base_bs120,"simulation, peak",1/4 of M,16.951,0.4259,0.0157
+math_llama31_8b_base_bs120,"simulation, endpoint",1/8 of M,8.476,0.4046,0.0277
+math_llama31_8b_base_bs120,"simulation, step 20",1/8 of M,8.476,0.5151,0.0305
+math_llama31_8b_base_bs120,"simulation, peak",1/8 of M,8.476,0.4170,0.0167
+math_llama31_8b_base_bs120,"simulation, endpoint",1/16 of M,4.238,0.4071,0.0401
+math_llama31_8b_base_bs120,"simulation, step 20",1/16 of M,4.238,0.4749,0.0338
+math_llama31_8b_base_bs120,"simulation, peak",1/16 of M,4.238,0.4114,0.0431
+math_llama31_8b_base_bs120,"simulation, endpoint",1/32 of M,2.119,0.3965,0.0195
+math_llama31_8b_base_bs120,"simulation, step 20",1/32 of M,2.119,0.4548,0.0350
+math_llama31_8b_base_bs120,"simulation, peak",1/32 of M,2.119,0.3997,0.0286
+math_llama31_8b_base_bs120,J,whole bank,21.190,0.3632,0.0000
+math_llama31_8b_base_bs120,precision,whole bank,21.190,0.1481,0.0000
+math_llama31_8b_base_bs120,J,1/2 of M,10.595,0.3653,0.0030
+math_llama31_8b_base_bs120,precision,1/2 of M,10.595,0.1452,0.0121
+math_llama31_8b_base_bs120,J,1/4 of M,5.297,0.3641,0.0068
+math_llama31_8b_base_bs120,precision,1/4 of M,5.297,0.1494,0.0175
+math_llama31_8b_base_bs120,J,1/8 of M,2.649,0.3628,0.0093
+math_llama31_8b_base_bs120,precision,1/8 of M,2.649,0.1513,0.0207
+math_llama31_8b_base_bs120,J,1/16 of M,1.324,0.3657,0.0154
+math_llama31_8b_base_bs120,precision,1/16 of M,1.324,0.1544,0.0235
+math_llama31_8b_base_bs120,J,1/32 of M,0.662,0.3681,0.0181
+math_llama31_8b_base_bs120,precision,1/32 of M,0.662,0.1617,0.0308
+math_llama31_8b_base_bs120,J,1/64 of M,0.331,0.3632,0.0197
+math_llama31_8b_base_bs120,precision,1/64 of M,0.331,0.1605,0.0289
+math_llama31_8b_base_bs120,early RL,step 13,212.560,0.1421,0.0000
+math_llama31_8b_base_bs120,early RL,step 26,353.853,0.5607,0.0000
+math_llama31_8b_base_bs120,early RL,step 39,552.193,0.4941,0.0000
+math_llama31_8b_base_bs120,early RL,step 52,842.407,0.5007,0.0000
+math_llama31_8b_base_bs120,early RL,step 65,1184.893,0.6817,0.0000
+math_llama31_8b_base_bs120,early RL,step 78,1557.673,0.6550,0.0000
+math_llama31_8b_base_bs120,early RL,step 91,1971.867,0.7147,0.0000
+math_llama31_8b_base_bs120,early RL,step 104,2391.933,0.6634,0.0000
+math_llama31_8b_base_bs120,early RL,step 117,2755.287,0.7888,0.0000
+math_llama31_8b_base_bs120,early RL,step 130,2984.907,0.8609,0.0000
+math_llama31_8b_base_bs120,early RL,step 143,3150.727,0.9795,0.0000
+math_llama31_8b_base_bs120,early RL,step 156,3240.900,0.9246,0.0000
+math_llama31_8b_base_bs120,early RL,step 169,3312.407,0.9717,0.0000
+math_llama31_8b_base_bs120,early RL,step 182,3383.140,0.9912,0.0000
+math_llama31_8b_base_bs120,early RL,step 195,3455.247,0.9945,0.0000
+math_llama31_8b_base_bs120,early RL,step 200,3483.327,1.0000,0.0000
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",whole bank,12.134,0.5335,0.0000
+mbpp_qwen25_coder_1_5b,"simulation, step 20",whole bank,12.134,0.5731,0.0000
+mbpp_qwen25_coder_1_5b,"simulation, peak",whole bank,12.134,0.5270,0.0000
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",1/2 of M,6.067,0.4728,0.1150
+mbpp_qwen25_coder_1_5b,"simulation, step 20",1/2 of M,6.067,0.4942,0.1091
+mbpp_qwen25_coder_1_5b,"simulation, peak",1/2 of M,6.067,0.4747,0.1190
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",1/4 of M,3.034,0.4709,0.1080
+mbpp_qwen25_coder_1_5b,"simulation, step 20",1/4 of M,3.034,0.4658,0.0894
+mbpp_qwen25_coder_1_5b,"simulation, peak",1/4 of M,3.034,0.4649,0.1042
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",1/8 of M,1.517,0.3945,0.0931
+mbpp_qwen25_coder_1_5b,"simulation, step 20",1/8 of M,1.517,0.3925,0.0798
+mbpp_qwen25_coder_1_5b,"simulation, peak",1/8 of M,1.517,0.3949,0.0889
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",1/16 of M,0.758,0.3405,0.0758
+mbpp_qwen25_coder_1_5b,"simulation, step 20",1/16 of M,0.758,0.3088,0.0663
+mbpp_qwen25_coder_1_5b,"simulation, peak",1/16 of M,0.758,0.3434,0.0741
+mbpp_qwen25_coder_1_5b,"simulation, endpoint",1/32 of M,0.379,0.2025,0.0984
+mbpp_qwen25_coder_1_5b,"simulation, step 20",1/32 of M,0.379,0.2174,0.0748
+mbpp_qwen25_coder_1_5b,"simulation, peak",1/32 of M,0.379,0.2052,0.0991
+mbpp_qwen25_coder_1_5b,J,whole bank,6.327,-0.1709,0.0000
+mbpp_qwen25_coder_1_5b,precision,whole bank,6.327,0.5244,0.0000
+mbpp_qwen25_coder_1_5b,J,1/2 of M,3.163,-0.1709,0.0000
+mbpp_qwen25_coder_1_5b,precision,1/2 of M,3.163,0.4824,0.0684
+mbpp_qwen25_coder_1_5b,J,1/4 of M,1.582,-0.1700,0.0045
+mbpp_qwen25_coder_1_5b,precision,1/4 of M,1.582,0.4795,0.0819
+mbpp_qwen25_coder_1_5b,J,1/8 of M,0.791,-0.1649,0.0170
+mbpp_qwen25_coder_1_5b,precision,1/8 of M,0.791,0.4981,0.0817
+mbpp_qwen25_coder_1_5b,J,1/16 of M,0.395,-0.1645,0.0172
+mbpp_qwen25_coder_1_5b,precision,1/16 of M,0.395,0.4935,0.0795
+mbpp_qwen25_coder_1_5b,J,1/32 of M,0.198,-0.1482,0.0437
+mbpp_qwen25_coder_1_5b,precision,1/32 of M,0.198,0.5130,0.0603
+mbpp_qwen25_coder_1_5b,J,1/64 of M,0.099,-0.1331,0.0612
+mbpp_qwen25_coder_1_5b,precision,1/64 of M,0.099,0.5110,0.0614
+mbpp_qwen25_coder_1_5b,early RL,step 10,30.396,0.3132,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 20,41.683,0.4575,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 30,54.196,0.5268,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 40,68.489,0.5192,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 50,83.799,0.7713,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 60,99.529,0.8989,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 70,115.863,0.8989,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 80,132.559,0.9096,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 90,149.519,0.9217,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 100,166.546,0.9708,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 110,184.063,0.9610,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 120,201.496,0.9688,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 130,219.119,0.9200,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 140,236.749,0.9552,0.0000
+mbpp_qwen25_coder_1_5b,early RL,step 150,254.213,1.0000,0.0000
+mbpp_qwen25_coder_7b,"simulation, endpoint",whole bank,103.467,0.8730,0.0000
+mbpp_qwen25_coder_7b,"simulation, step 20",whole bank,103.467,0.8737,0.0000
+mbpp_qwen25_coder_7b,"simulation, peak",whole bank,103.467,0.8652,0.0000
+mbpp_qwen25_coder_7b,"simulation, endpoint",1/2 of M,51.734,0.8718,0.0404
+mbpp_qwen25_coder_7b,"simulation, step 20",1/2 of M,51.734,0.8792,0.0502
+mbpp_qwen25_coder_7b,"simulation, peak",1/2 of M,51.734,0.8496,0.0361
+mbpp_qwen25_coder_7b,"simulation, endpoint",1/4 of M,25.867,0.8814,0.0135
+mbpp_qwen25_coder_7b,"simulation, step 20",1/4 of M,25.867,0.8801,0.0374
+mbpp_qwen25_coder_7b,"simulation, peak",1/4 of M,25.867,0.8602,0.0246
+mbpp_qwen25_coder_7b,"simulation, endpoint",1/8 of M,12.933,0.8640,0.0409
+mbpp_qwen25_coder_7b,"simulation, step 20",1/8 of M,12.933,0.8476,0.0487
+mbpp_qwen25_coder_7b,"simulation, peak",1/8 of M,12.933,0.8501,0.0542
+mbpp_qwen25_coder_7b,"simulation, endpoint",1/16 of M,6.467,0.8332,0.0470
+mbpp_qwen25_coder_7b,"simulation, step 20",1/16 of M,6.467,0.8356,0.0381
+mbpp_qwen25_coder_7b,"simulation, peak",1/16 of M,6.467,0.8335,0.0426
+mbpp_qwen25_coder_7b,"simulation, endpoint",1/32 of M,3.233,0.8183,0.0493
+mbpp_qwen25_coder_7b,"simulation, step 20",1/32 of M,3.233,0.7922,0.0723
+mbpp_qwen25_coder_7b,"simulation, peak",1/32 of M,3.233,0.8240,0.0543
+mbpp_qwen25_coder_7b,J,whole bank,34.357,-0.0565,0.0000
+mbpp_qwen25_coder_7b,precision,whole bank,34.357,0.7990,0.0000
+mbpp_qwen25_coder_7b,J,1/2 of M,17.179,-0.0578,0.0109
+mbpp_qwen25_coder_7b,precision,1/2 of M,17.179,0.7970,0.0065
+mbpp_qwen25_coder_7b,J,1/4 of M,8.589,-0.0571,0.0116
+mbpp_qwen25_coder_7b,precision,1/4 of M,8.589,0.7981,0.0081
+mbpp_qwen25_coder_7b,J,1/8 of M,4.295,-0.0577,0.0139
+mbpp_qwen25_coder_7b,precision,1/8 of M,4.295,0.8009,0.0108
+mbpp_qwen25_coder_7b,J,1/16 of M,2.147,-0.0536,0.0155
+mbpp_qwen25_coder_7b,precision,1/16 of M,2.147,0.8003,0.0133
+mbpp_qwen25_coder_7b,J,1/32 of M,1.074,-0.0500,0.0219
+mbpp_qwen25_coder_7b,precision,1/32 of M,1.074,0.8011,0.0170
+mbpp_qwen25_coder_7b,J,1/64 of M,0.537,-0.0450,0.0258
+mbpp_qwen25_coder_7b,precision,1/64 of M,0.537,0.7960,0.0232
+mbpp_qwen25_coder_7b,early RL,step 10,86.620,0.0875,0.0000
+mbpp_qwen25_coder_7b,early RL,step 20,131.179,0.5250,0.0000
+mbpp_qwen25_coder_7b,early RL,step 30,177.146,0.7453,0.0000
+mbpp_qwen25_coder_7b,early RL,step 40,224.015,0.7419,0.0000
+mbpp_qwen25_coder_7b,early RL,step 50,271.179,0.8414,0.0000
+mbpp_qwen25_coder_7b,early RL,step 60,317.822,0.8860,0.0000
+mbpp_qwen25_coder_7b,early RL,step 70,365.524,0.9038,0.0000
+mbpp_qwen25_coder_7b,early RL,step 80,414.866,0.8391,0.0000
+mbpp_qwen25_coder_7b,early RL,step 90,464.908,0.8859,0.0000
+mbpp_qwen25_coder_7b,early RL,step 100,514.460,0.9353,0.0000
+mbpp_qwen25_coder_7b,early RL,step 110,565.591,0.8358,0.0000
+mbpp_qwen25_coder_7b,early RL,step 120,616.380,0.9568,0.0000
+mbpp_qwen25_coder_7b,early RL,step 130,667.752,0.9227,0.0000
+mbpp_qwen25_coder_7b,early RL,step 140,718.666,0.9138,0.0000
+mbpp_qwen25_coder_7b,early RL,step 150,769.050,1.0000,0.0000

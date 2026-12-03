@@ -11,7 +11,7 @@
       "arm": "judge:gemma12b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-equiv",
       "id": "ea8ywe4k",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -157,7 +157,7 @@
       "arm": "judge:gemma12b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-equiv@0.1",
       "id": "y3i2tf6r",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -449,7 +449,7 @@
       "arm": "judge:gemma12b-equiv@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-equiv@0.3",
       "id": "3bo37fzl",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -736,7 +736,7 @@
       "arm": "judge:gemma12b-equiv@0.9",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-equiv@0.9",
       "id": "blyxg4c1",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -882,7 +882,7 @@
       "arm": "judge:gemma12b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold",
       "id": "dsbouzcu",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -1320,7 +1320,7 @@
       "arm": "judge:gemma12b-nogold@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold@0.3",
       "id": "98fo1qhu",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -1758,7 +1758,7 @@
       "arm": "judge:gemma12b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold_work",
       "id": "e7ky68rk",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -1904,7 +1904,7 @@
       "arm": "judge:gemma12b-nogold_work@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold_work@0.1",
       "id": "4hg50gyt",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -2196,7 +2196,7 @@
       "arm": "judge:gemma12b-nogold_work@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold_work@0.3",
       "id": "2aigy69d",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -2342,7 +2342,7 @@
       "arm": "judge:gemma12b-nogold_work@0.7",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-gemma12b-nogold_work@0.7",
       "id": "24nvi39e",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -2634,7 +2634,7 @@
       "arm": "judge:llama3b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama3b-equiv",
       "id": "y6oe9bot",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -2780,7 +2780,7 @@
       "arm": "judge:llama3b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama3b-equiv@0.1",
       "id": "5ds6z00c",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -3510,7 +3510,7 @@
       "arm": "judge:llama3b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama3b-nogold",
       "id": "2pvdsip6",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -3948,7 +3948,7 @@
       "arm": "judge:llama3b-nogold@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama3b-nogold@0.3",
       "id": "099xhype",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -4386,7 +4386,7 @@
       "arm": "judge:llama3b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama3b-nogold_work",
       "id": "ncv4yap3",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -5262,7 +5262,7 @@
       "arm": "judge:llama8b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-equiv",
       "id": "heejp8cq",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -5408,7 +5408,7 @@
       "arm": "judge:llama8b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-equiv@0.1",
       "id": "gm2z41rg",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -5554,7 +5554,7 @@
       "arm": "judge:llama8b-equiv@0.2",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-equiv@0.2",
       "id": "z8unb8ho",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -5700,7 +5700,7 @@
       "arm": "judge:llama8b-equiv@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-equiv@0.3",
       "id": "r7nlsy66",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -6138,7 +6138,7 @@
       "arm": "judge:llama8b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-nogold",
       "id": "5ki9mbbg",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -6722,7 +6722,7 @@
       "arm": "judge:llama8b-nogold@0.7",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-nogold@0.7",
       "id": "nhyxdoav",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -7014,7 +7014,7 @@
       "arm": "judge:llama8b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-nogold_work",
       "id": "fb5kblze",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -7598,7 +7598,7 @@
       "arm": "judge:llama8b-nogold_work@0.7",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-llama8b-nogold_work@0.7",
       "id": "80x7rs37",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -7890,7 +7890,7 @@
       "arm": "judge:qwen05b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen05b-equiv",
       "id": "l0tt6p7p",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -8766,7 +8766,7 @@
       "arm": "judge:qwen05b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen05b-nogold",
       "id": "t0uk1a6w",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -9642,7 +9642,7 @@
       "arm": "judge:qwen05b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen05b-nogold_work",
       "id": "ntqg43m8",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -10080,7 +10080,7 @@
       "arm": "judge:qwen05b-nogold_work@0.3",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen05b-nogold_work@0.3",
       "id": "v6j4vtp0",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -10518,7 +10518,7 @@
       "arm": "judge:qwen15b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-equiv",
       "id": "2nsl3159",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -10664,7 +10664,7 @@
       "arm": "judge:qwen15b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-equiv@0.1",
       "id": "6h5pn94u",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -11394,7 +11394,7 @@
       "arm": "judge:qwen15b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-nogold",
       "id": "5sk1w7f3",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -11978,7 +11978,7 @@
       "arm": "judge:qwen15b-nogold@0.7",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-nogold@0.7",
       "id": "2wfod0a2",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -12270,7 +12270,7 @@
       "arm": "judge:qwen15b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-nogold_work",
       "id": "vk70w9cv",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -12416,7 +12416,7 @@
       "arm": "judge:qwen15b-nogold_work@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen15b-nogold_work@0.1",
       "id": "9rrhugyh",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -13146,7 +13146,7 @@
       "arm": "judge:qwen3b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen3b-equiv",
       "id": "p8oh6f24",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -13292,7 +13292,7 @@
       "arm": "judge:qwen3b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen3b-equiv@0.1",
       "id": "m6o0fned",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -14022,7 +14022,7 @@
       "arm": "judge:qwen3b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen3b-nogold",
       "id": "7461790z",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -14752,7 +14752,7 @@
       "arm": "judge:qwen3b-nogold@0.9",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen3b-nogold@0.9",
       "id": "wr9zo5xr",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -14898,7 +14898,7 @@
       "arm": "judge:qwen3b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen3b-nogold_work",
       "id": "gx4ikggi",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -15774,7 +15774,7 @@
       "arm": "judge:qwen7b-equiv",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-equiv",
       "id": "j8ciq6fb",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -15920,7 +15920,7 @@
       "arm": "judge:qwen7b-equiv@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-equiv@0.1",
       "id": "0r92ks7h",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -16066,7 +16066,7 @@
       "arm": "judge:qwen7b-equiv@0.2",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-equiv@0.2",
       "id": "jrbdytyv",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -16504,7 +16504,7 @@
       "arm": "judge:qwen7b-equiv@0.9",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-equiv@0.9",
       "id": "ihi5a9qm",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -16650,7 +16650,7 @@
       "arm": "judge:qwen7b-nogold",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-nogold",
       "id": "paaos2dn",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -17380,7 +17380,7 @@
       "arm": "judge:qwen7b-nogold@0.9",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-nogold@0.9",
       "id": "e373warp",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -17526,7 +17526,7 @@
       "arm": "judge:qwen7b-nogold_work",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-nogold_work",
       "id": "xpyh4vyg",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {
@@ -17672,7 +17672,7 @@
       "arm": "judge:qwen7b-nogold_work@0.1",
       "run": "math_qwen25_7b_sgd_drgrpo_judge-qwen7b-nogold_work@0.1",
       "id": "ktq801xj",
-      "project": "errverif-math7b-v3",
+      "project": "errverif-math7b",
       "state": "finished",
       "steps": 300,
       "final": {

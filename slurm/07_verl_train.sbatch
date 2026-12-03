@@ -12,12 +12,13 @@
 #SBATCH --time=12:00:00
 #SBATCH --output=logs/slurm-%x-%j.out
 set -euo pipefail
-ulimit -c 0                                        # no multi-GB core dumps when vLLM dies
+ulimit -c 0                 # no multi-GB core dumps when vLLM dies
 VENV="${VENV:-$PWD/.venv-cluster}"
 [ -d "$VENV" ] || { echo "no venv at $VENV -- run slurm/setup.sh, or set VENV=" >&2; exit 1; }
 
 srun --environment=errverif bash -c '
   set -euo pipefail
+  unset SLURM_EDF_EXPANDED   # holds the expanded EDF, with the W&B key; W&B records every SLURM_* variable
   source "$0/bin/activate"
   python scripts/07_verl_train.py --n-gpus "$(nvidia-smi -L | wc -l)" --config "$@"
 ' "$VENV" "$@"

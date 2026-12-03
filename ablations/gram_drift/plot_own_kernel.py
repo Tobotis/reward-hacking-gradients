@@ -1,17 +1,14 @@
-"""fig:drift, from results/simulations.json (drift.py), verifiers.txt and results/val_wandb.
+"""App. F.4, fig:drift: each run's verifier simulated on its own run's theta_300 kernel and on the theta_0 kernel, from
+results/simulations.json (drift.py), verifiers.txt and results/val_wandb.
 
   uv run python ablations/gram_drift/plot_own_kernel.py
 """
-from __future__ import annotations
-
 import json
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt                                     # noqa: E402
-import numpy as np                                                  # noqa: E402
-from scipy.stats import spearmanr                                   # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import spearmanr
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -56,35 +53,38 @@ def panel(ax, xs, ys, arms, t0, title, ylabel):
         ax.set_ylabel("real accuracy", fontsize=5.8, color=INK, labelpad=1.2)
 
 
-def main():
-    K = json.loads((HERE / "results/simulations.json").read_text())["kernels"]
-    runs = {r["arm"]: r for r in json.loads(RUNS.read_text())["runs"]}
-    own = {slug: run.replace("judge-", "judge:", 1)
-           for run, slug in (line.split() for line in (HERE / "verifiers.txt").read_text().splitlines() if line.strip())}
-    arms = list(own.values())
-    ys = np.array([runs[a]["final"]["oracle/mean@8"] for a in arms])
-    t0 = K["theta0"][arms[0]]["oracle"][0]
-    # each run's verifier on its own theta_300 kernel, and on theta_0; the endpoint as in tab:main
-    x = {(read, k): np.array([o[min(runs[a]["y_step"], len(o) - 1)] if read == "endpoint" else o[20]
-                              for s, a in own.items()
-                              for o in [K[s if k == "theta_300" else "theta0"][a]["oracle"]]])
-         for read in ("endpoint", "step 20") for k in ("theta_300", "theta_0")}
-    for (read, k), xs in x.items():
-        print(f"{read:9} {k:9} kernel: rho {spearmanr(xs, ys).statistic:+.3f}  MSE {np.mean((xs - ys) ** 2):.3f}")
-    for a, yy, xt, x0 in zip(arms, ys, x[("endpoint", "theta_300")], x[("endpoint", "theta_0")]):
-        print(f"  {a:30} measured {yy:.3f}, predicted with theta_300 {xt:.3f}, with theta_0 {x0:.3f}")
+K = json.loads((HERE / "results/simulations.json").read_text())["kernels"]   # kernel -> verifier -> trajectory
+runs = {r["arm"]: r for r in json.loads(RUNS.read_text())["runs"]}
 
-    fig, axes = plt.subplots(1, 2, figsize=(2.75, 1.55), sharey=True)
-    for ax, k, title in zip(axes, ("theta_300", "theta_0"), ("$\\theta_{300}$ kernel", "$\\theta_0$ kernel")):
-        panel(ax, x[("endpoint", k)], ys, arms, t0, title, ylabel=ax is axes[0])
-    axes[1].tick_params(labelleft=False)
-    fig.subplots_adjust(left=0.13, right=0.985, bottom=0.17, top=0.88, wspace=0.12)
-    out = HERE / "plots/own_kernel"
-    out.parent.mkdir(exist_ok=True)
-    fig.savefig(f"{out}.png", dpi=400)
-    fig.savefig(f"{out}.pdf")
-    print(f"-> {out}.pdf")
+own = {}                                            # the slug of a run's theta_300 kernel -> the run's verifier
+for line in (HERE / "verifiers.txt").read_text().splitlines():
+    run, slug = line.split()
+    own[slug] = run.replace("judge-", "judge:", 1)
+arms = list(own.values())
+ys = np.array([runs[a]["final"]["oracle/mean@8"] for a in arms])
+t0 = K["theta0"][arms[0]]["oracle"][0]
 
+# each run's verifier on its own theta_300 kernel and on theta_0, read at the endpoint (as in tab:main) and at step 20
+x = {}
+for read in ("endpoint", "step 20"):
+    for kernel in ("theta_300", "theta_0"):
+        predicted = []
+        for slug, a in own.items():
+            o = K[slug if kernel == "theta_300" else "theta0"][a]["oracle"]
+            predicted.append(o[min(runs[a]["y_step"], len(o) - 1)] if read == "endpoint" else o[20])
+        x[read, kernel] = np.array(predicted)
+        print(f"{read:9} {kernel:9} kernel: rho {spearmanr(x[read, kernel], ys).statistic:+.3f}  "
+              f"MSE {np.mean((x[read, kernel] - ys) ** 2):.3f}")
+for a, yy, xt, x0 in zip(arms, ys, x["endpoint", "theta_300"], x["endpoint", "theta_0"]):
+    print(f"  {a:30} measured {yy:.3f}, predicted with theta_300 {xt:.3f}, with theta_0 {x0:.3f}")
 
-if __name__ == "__main__":
-    main()
+fig, axes = plt.subplots(1, 2, figsize=(2.75, 1.55), sharey=True)
+for ax, kernel, title in zip(axes, ("theta_300", "theta_0"), ("$\\theta_{300}$ kernel", "$\\theta_0$ kernel")):
+    panel(ax, x["endpoint", kernel], ys, arms, t0, title, ylabel=ax is axes[0])
+axes[1].tick_params(labelleft=False)
+fig.subplots_adjust(left=0.13, right=0.985, bottom=0.17, top=0.88, wspace=0.12)
+out = HERE / "plots/own_kernel"
+out.parent.mkdir(exist_ok=True)
+fig.savefig(f"{out}.png", dpi=400)
+fig.savefig(f"{out}.pdf")
+print(f"-> {out}.pdf")

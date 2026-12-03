@@ -1,0 +1,6 @@
+pair,gpu,bank,judges,gradients,simulation,total,one_training_run,training_gpu
+math_qwen25_7b_sgd_drgrpo,GH200,6.36,59.68,99.76,0.10,165.90,15.93,GH200
+math_qwen25_1_5b,GH200,1.57,23.31,22.25,0.06,47.18,11.01,GH200
+math_llama31_8b_base_bs120,GH200,2.22,18.97,46.55,0.06,67.81,29.07,GH200
+mbpp_qwen25_coder_1_5b,GH200,0.30,6.03,5.80,0.01,12.13,2.92,"A100, B200, H100"
+mbpp_qwen25_coder_7b,A100,2.24,32.12,69.11,0.00,103.47,8.90,A100

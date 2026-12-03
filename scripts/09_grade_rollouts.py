@@ -21,7 +21,11 @@ def main():
 
     rollouts = args.run_dir if args.run_dir.name == "rollouts" else args.run_dir / "rollouts" # must end in rollouts
     run = rollouts.resolve().parent
-    cfg = load_config(run.parent.name)                # the path is adapters/<experiment>/<run>
+    # the run's own spec (07 writes it); runs from before it existed: the bare name,
+    # since the path is adapters/<experiment>/<run>
+    spec_file = run / "config_spec.txt"
+    spec = spec_file.read_text() if spec_file.exists() else run.parent.name
+    cfg = load_config(spec)
 
     files = sorted(rollouts.glob("*.jsonl"), key=lambda p: int(p.stem))
 

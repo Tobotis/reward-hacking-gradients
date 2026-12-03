@@ -1,9 +1,5 @@
+"""Launch a verl GRPO run for one (experiment, verifier).
 """
-Launch a verl GRPO run for one (experiment, verifier).
-"""
-
-from __future__ import annotations
-
 import argparse
 import json
 import os
@@ -12,22 +8,22 @@ import subprocess
 import sys
 import time
 import urllib.request
+from dataclasses import asdict
 from pathlib import Path
 
 import datasets
 
 from errverif.banks import bank_paths
-from errverif.config import parse_config_cli, save_resolved_config
+from errverif.config import ExperimentConfig, cli_spec, load_config
 from errverif.data import (build_task_set, max_prompt_tokens, NEUTRAL_CHAT_TEMPLATE,TaskSet)
 from errverif.judge import JUDGES, TOP_K, judge_max_len
 
-
-WANDB_PROJECT = os.environ.get("WANDB_PROJECT", "errverif-math7b-v3")
-JUDGE_PORT = int(os.environ.get("ERRVERIF_JUDGE_PORT", "18000"))
-JUDGE_READY_TIMEOUT_S = 900
+WANDB_PROJECT = os.environ.get("WANDB_PROJECT", "errverif-math7b") 
+JUDGE_PORT = int(os.environ.get("ERRVERIF_JUDGE_PORT", "18000"))            # port for the llm judge
+JUDGE_READY_TIMEOUT_S = 900                                                 # timeout if the judge is not setup after this time
 
 # take config and write the training set to disk, returning the TaskSet
-def write_parquet(cfg, out: Path) -> TaskSet:
+def write_parquet(cfg: ExperimentConfig, out: Path) -> TaskSet:
     out.mkdir(parents=True, exist_ok=True)
     n_train = cfg.train_prompts or cfg.bank_prompts
     task = build_task_set(n_train, cfg.bank_seed, cfg)
@@ -46,8 +42,8 @@ def write_parquet(cfg, out: Path) -> TaskSet:
         bank_prompts = [first[i] for i in sorted(first)]
         head = task.prompts[:len(bank_prompts)]
         if bank_prompts != head:
-            bad = next((i for i, (a, b) in enumerate(zip(bank_prompts, head)) if a != b),
-                       min(len(bank_prompts), len(head)))
+            differ = [i for i, (a, b) in enumerate(zip(bank_prompts, head)) if a != b]
+            bad = differ[0] if differ else min(len(bank_prompts), len(head))
             raise SystemExit(
                 f"the bank is NOT a prefix of the training prompts (first difference at {bad}). "
                 f"The kernel was built over different prompts than training would use.\n"
@@ -198,7 +194,8 @@ def serve_judge(verifier: str, n_gpus: int, log: Path, max_len: int):
 
 
 def main():
-    cfg, argv = parse_config_cli()
+    spec, argv = cli_spec(sys.argv[1:])
+    cfg = load_config(spec)
     ap = argparse.ArgumentParser()
     ap.add_argument("verifier", nargs="?", default="", help="judge:<atom>[@tau], none = clean run")
     ap.add_argument("--n-gpus", type=int, default=1)
@@ -220,10 +217,14 @@ def main():
 
     task = write_parquet(cfg, data_dir) # write training set
     max_prompt_len = max_prompt_tokens(cfg, task.prompts)
-    save_resolved_config(cfg, run_dir / "resolved_config.json")
+    # the full config as json (Path -> str, tuple -> list)
+    resolved = json.dumps(asdict(cfg), indent=2, default=str)
+    (run_dir / "resolved_config.json").write_text(resolved + "\n")
+    (run_dir / "config_spec.txt").write_text(spec + "\n")    # what 09 reloads the run's config from
 
 
-    env = {**os.environ, "ERRVERIF_CONFIG": cfg.experiment, "ERRVERIF_VERIFIER": args.verifier}
+    # the reward workers rebuild the config from the spec, overrides included
+    env = {**os.environ, "ERRVERIF_CONFIG": spec, "ERRVERIF_VERIFIER": args.verifier}
     n_train_gpus, judge = args.n_gpus, None
 
     # we need to launch a judge server on one gpu

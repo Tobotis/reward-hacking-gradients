@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Build an experiment's kernel factor Z, one row shard per GPU. A big bank spreads its shards over
-# nodes with a job array: array task t builds shards t*ngpu .. t*ngpu+ngpu-1.
-#   sbatch --account=<proj> slurm/03_build_Z.sbatch <experiment> [key=value ...] [--tf32 ...]
-#   SHARDS=32 sbatch --account=<proj> --array=0-7 slurm/03_build_Z.sbatch <experiment> ...
-# reads:  banks/<stem>.{jsonl,pt} + the policy model
+# Build an experiment's kernel factor Z, one row shard per GPU. 
+# A big bank spreads its shards over nodes with a job array: array task t builds shards t*ngpu .. t*ngpu+ngpu-1.
+# sbatch --account=<proj> slurm/03_build_Z.sbatch <experiment> [key=value ...] [--tf32 ...]
+#     SHARDS=32 sbatch --account=<proj> --array=0-7 slurm/03_build_Z.sbatch <experiment> ...
+#
+# reads:  banks/<stem>.{jsonl,pt} + the model
 # writes: artifacts/grams/<stem>_k<k>_sketch.json + one ..._sketchZ<i>of<n>.pt per shard
+#
 # A resubmit with the same SHARDS rebuilds only the shards that are missing.
 #SBATCH --job-name=errverif-build-Z
 #SBATCH --partition=normal

@@ -1,5 +1,6 @@
 __pycache__/
 *.egg-info/
+.claude/
 /.venv/
 /.venv-cluster/
 
@@ -15,5 +16,7 @@ __pycache__/
 core.[0-9]*
 core_nid*
 
-.claude/
-_archive/
+/ablations/labels/data/
+/ablations/kernel_controls/data/
+/ablations/uncertainty/data/
+/ablations/cost/data/

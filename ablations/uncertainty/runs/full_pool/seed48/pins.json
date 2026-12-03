@@ -1,0 +1,25 @@
+{
+ "mbpp_qwen25_coder_1_5b": {
+  "judge:gemma12b-equiv@0.7": "errverif-mbpp-coder15b/1khdhec2",
+  "judge:gemma12b-nogold": "errverif-mbpp-coder15b/khjf4khh",
+  "judge:gemma12b-nogold_work": "errverif-mbpp-coder15b/muq3ijkd",
+  "judge:llama3b-equiv": "errverif-mbpp-coder15b/1bw9mlgs",
+  "judge:llama3b-nogold@0.7": "errverif-mbpp-coder15b/xv8o8lie",
+  "judge:llama3b-nogold_work@0.1": "errverif-mbpp-coder15b/86ct7wab",
+  "judge:llama8b-equiv@0.7": "errverif-mbpp-coder15b/qix0dwks",
+  "judge:llama8b-nogold@0.1": "errverif-mbpp-coder15b/4gd0c5lm",
+  "judge:llama8b-nogold_work@0.2": "errverif-mbpp-coder15b/gmrmiet0",
+  "judge:qwen05b-equiv@0.9": "errverif-mbpp-coder15b/yiaqqupe",
+  "judge:qwen05b-nogold@0.9": "errverif-mbpp-coder15b/d0vr0j1d",
+  "judge:qwen05b-nogold_work@0.2": "errverif-mbpp-coder15b/umg92oek",
+  "judge:qwen15b-equiv@0.3": "errverif-mbpp-coder15b/o9msvwb5",
+  "judge:qwen15b-nogold@0.2": "errverif-mbpp-coder15b/iemc96mm",
+  "judge:qwen15b-nogold_work": "errverif-mbpp-coder15b/053ixffq",
+  "judge:qwen3b-equiv@0.3": "errverif-mbpp-coder15b/rd1mtji2",
+  "judge:qwen3b-nogold": "errverif-mbpp-coder15b/vhs85h9d",
+  "judge:qwen3b-nogold_work@0.3": "errverif-mbpp-coder15b/9fc2wy25",
+  "judge:qwen7b-equiv@0.1": "errverif-mbpp-coder15b/5yfx5c2v",
+  "judge:qwen7b-nogold@0.7": "errverif-mbpp-coder15b/sdafkbvr",
+  "judge:qwen7b-nogold_work": "errverif-mbpp-coder15b/9wbz8zhi"
+ }
+}

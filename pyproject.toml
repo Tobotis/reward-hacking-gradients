@@ -1,7 +1,7 @@
 [project]
 name = "errverif"
 version = "0.1.0"
-description = "Predicting RLVR reward-hacking collapse under noisy verifiers (LLM judges) from the frozen-kernel Gram."
+description = "Predicting Reward Hacking in RLVR Required Accounting for Gradient Geometry."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.12,<3.13"   # the cluster container's Python

@@ -1,23 +1,20 @@
-"""fig:horizon, from results/simulations, results/val_wandb (MATH) and results/rollout_oracle (MBPP+).
+"""App. F.2, fig:horizon: the Spearman correlation of the simulation read at step t with the measured accuracy.
 
   uv run python ablations/readout/plot_horizon.py
 """
-from __future__ import annotations
-
-import json
+import sys
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt                                     # noqa: E402
-import numpy as np                                                  # noqa: E402
-from scipy.stats import spearmanr                                   # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "paper_plots"))
+from table_main import CELLS, values  # noqa: E402
+
 OUT = Path(__file__).resolve().parent / "plots/fig_horizon"
 READ_STEP = 20
-BUDGET = {"math_qwen25_1_5b": 300, "math_qwen25_7b_sgd_drgrpo": 300, "math_llama31_8b_base_bs120": 200,
-          "mbpp_qwen25_coder_1_5b": 150, "mbpp_qwen25_coder_7b": 150}
 LABEL = {"math_qwen25_1_5b": "Qwen-1.5B", "math_qwen25_7b_sgd_drgrpo": "Qwen-7B",
          "math_llama31_8b_base_bs120": "Llama-8B", "mbpp_qwen25_coder_1_5b": "Coder-1.5B",
          "mbpp_qwen25_coder_7b": "Coder-7B"}
@@ -31,44 +28,26 @@ plt.rcParams.update({"font.family": "serif", "font.size": 7, "axes.linewidth": 0
                      "pdf.fonttype": 42, "ps.fonttype": 42})
 
 
-def measured(cell: str) -> dict:
-    """verifier -> (measured accuracy, simulation step of the policy it was measured on)."""
-    runs = json.loads((ROOT / "results/val_wandb" / f"{cell}.json").read_text())["runs"]
-    if cell.startswith("math"):
-        return {r["arm"]: (r["final"]["oracle/mean@8"], r["y_step"]) for r in runs}
-    out = {}
-    for r in runs:
-        f = ROOT / "results/rollout_oracle" / cell / f"{r['arm'].replace(':', '-')}.json"
-        steps = json.loads(f.read_text())["steps"]
-        last = max(steps, key=int)
-        out[r["arm"]] = (steps[last]["oracle"], int(last) - 1)       # sampled before that step's update
-    return out
+def curve(v, horizon):
+    x = [v["trajectories"][a] for a in v["arms"]]
+    T = min(min(len(t) for t in x), horizon + 1)
+    rho = [spearmanr([t[min(s, v["index"][a], len(t) - 1)] for t, a in zip(x, v["arms"])], v["y"]).statistic
+           for s in range(1, T)]
+    return np.array([np.nan] + rho)
 
 
-def curve(cell: str) -> list:
-    meas = measured(cell)
-    arms = sorted(meas)
-    sim = json.loads((ROOT / "results/simulations" / f"{cell}.json").read_text())["trajectories"]
-    o = [sim[a]["seeds"]["0"]["oracle"] for a in arms]
-    y = [meas[a][0] for a in arms]
-    T = min(min(len(x) for x in o), BUDGET[cell] + 1)
-    # a run measured before step t is read where it was measured, as in tab:main
-    return [float("nan")] + [spearmanr([x[min(t, meas[a][1], len(x) - 1)] for x, a in zip(o, arms)], y).statistic
-                             for t in range(1, T)]
-
-
-def main():
-    rho = {c: np.array(curve(c)) for c in BUDGET}
-    T = max(len(v) for v in rho.values())
-
-    mean = np.mean([np.concatenate([v, np.full(T - len(v), v[-1])]) for v in rho.values()], 0)
-    peak = int(np.argmax(mean[1:])) + 1
-    flat = [t for t in range(1, T) if mean[t] >= mean[peak] - 0.01]
+if __name__ == "__main__":
+    rho = {c: curve(values(c), CELLS[c][2]) for c in CELLS}
+    common = min(len(v) for v in rho.values())
+    mean = np.mean([v[:common] for v in rho.values()], 0)          # over the steps every pair has
+    peak = int(np.nanargmax(mean))
+    flat = [t for t in range(1, common) if mean[t] >= mean[peak] - 0.01]
     print(f"mean over pairs: peak at step {peak} ({mean[peak]:+.3f}), within 0.01 from step "
           f"{min(flat)} to {max(flat)}")
     for c, v in rho.items():
         print(f"  {LABEL[c]:11} step {READ_STEP} {v[READ_STEP]:+.3f}   step {len(v) - 1} {v[-1]:+.3f}")
 
+    T = max(len(v) for v in rho.values())
     fig, ax = plt.subplots(figsize=(2.55, 2.15))
     for c, v in rho.items():
         ax.plot(range(len(v)), v, color=COLOR[c], lw=1.1, zorder=3)
@@ -94,7 +73,3 @@ def main():
     fig.savefig(f"{OUT}.png", dpi=400)
     fig.savefig(f"{OUT}.pdf")
     print(f"-> {OUT}.pdf")
-
-
-if __name__ == "__main__":
-    main()

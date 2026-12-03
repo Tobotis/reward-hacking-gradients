@@ -1,4 +1,4 @@
-# Running on Clariden
+# Running on Clariden Alps Cluster
 
 ## Setup (once, on a login node, from the repo root)
 
@@ -29,4 +29,4 @@ sbatch --account=<proj> slurm/07_verl_train.sbatch <experiment> [judge:<atom>[@t
 sbatch --account=<proj> slurm/09_grade_rollouts.sbatch <experiment> <run> [<run> ...]
 ```
 
-A resubmit of 01, 02 or 03 redoes only the shards that are missing.
+Resubmitting 01, 02 or 03 only recomputes the shards that are missing.

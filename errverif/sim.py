@@ -33,7 +33,8 @@ def simulate(K,                      # SketchKernel: the frozen kernel K = Z Záµ
              eta: float, steps: int,
              *, num_generations: int, max_completion_length: float,
              grad_clip: float = 0.0,
-             ) -> dict[str, list[list[float]]]:
+             keep: frozenset[int] = frozenset(),   # steps whose log-policy is also returned, as "policy"
+             ) -> dict[str, list]:
     dtype = torch.float32
     K = K.to(dtype)
     reward = reward.to(dtype)
@@ -46,12 +47,14 @@ def simulate(K,                      # SketchKernel: the frozen kernel K = Z Záµ
     fpg = (reward.clamp(0, 1) * (1.0 - correct.clamp(0, 1)).unsqueeze(-1))[rows]  # (P, m, V)
     u = torch.zeros(N, Vn, dtype=dtype, device=dev)                               # logits
     len_scale = torch.full((Vn,), float(max_completion_length), dtype=dtype, device=dev)  # Dr. GRPO's L
-    traj = {k: [] for k in METRICS}
+    traj = {k: [] for k in METRICS} | {"policy": []}
     bar = tqdm(range(steps), desc="", unit="step", leave=False, dynamic_ncols=True)
 
     for step in bar:
         # metrics of this step's policy
         w = torch.softmax(u[rows], dim=1)                # (P, m, V)
+        if step in keep:
+            traj["policy"].append(torch.log_softmax(u[rows], dim=1).half().cpu())
         Vq = (w * rg).sum(1)                              # (P, V)
         traj["V"].append(Vq.mean(0).tolist())
         traj["oracle"].append((w * cg).sum(1).mean(0).tolist())

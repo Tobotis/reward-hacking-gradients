@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Simulate an experiment on one GPU (normally run 04 locally instead).
 #   sbatch --account=<proj> slurm/04_simulate.sbatch <experiment> [key=value ...] [--n-prompts P ...]
+#          [--keep-policy STEP ...]
 # reads:  artifacts/grams/<stem>_k2048_sketch.json + its shards, banks/<stem>.jsonl + <stem>.verdicts/
-# writes: artifacts/simulations/simulate_pred_<...>.json
+# writes: artifacts/simulations/simulate_pred_<...>.json (and .policy.npy|.npz with --keep-policy)
+# SCRIPT=<path> runs another script with the same arguments (ablations/kernel_controls/simulate.py)
 #SBATCH --job-name=errverif-simulate
 #SBATCH --partition=normal
 #SBATCH --nodes=1
@@ -17,5 +19,5 @@ VENV="${VENV:-$PWD/.venv-cluster}"
 srun --environment=errverif bash -c '
   set -euo pipefail
   source "$0/bin/activate"
-  python scripts/04_simulate.py --config "$@" --device cuda
+  python "${SCRIPT:-scripts/04_simulate.py}" --config "$@" --device cuda
 ' "$VENV" "$@"

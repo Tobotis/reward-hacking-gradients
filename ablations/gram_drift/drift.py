@@ -1,5 +1,6 @@
 """Simulate each run's verifier on the theta_0 kernel and on every run's theta_300 kernel, over the
 first 128 prompts x 256 completions of the bank (rows 0..32767). Writes results/simulations.json.
+The 512-completion bank stores its two 256-completion halves one after the other, so its rows 0..32767 are the kernel's rows.
 
     python ablations/gram_drift/drift.py --config math_qwen25_7b_sgd_drgrpo --device cuda
 """

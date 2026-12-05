@@ -1,5 +1,11 @@
 # Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry
 
+Gradient sketches: https://huggingface.co/datasets/tobistei/reward-hacking-gradients-sketches
+
+Banks and other data: https://huggingface.co/datasets/tobistei/reward-hacking-gradients-data
+
+
+
 ## Tables and figures
 
 The results for the paper are computed from the data in `results/` and `ablations/`, on a CPU. 
